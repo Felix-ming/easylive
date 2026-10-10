@@ -1,0 +1,199 @@
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgb(239, 239, 239);
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #bfbfbf;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #bfbfbf;
+}
+
+::-webkit-scrollbar-corner {
+    background: #bfbfbf;
+}
+
+:root {
+    --text: #1a1a1a;
+    --text2: #666666;
+    --text3: #999999;
+    --primary: #4a5568;
+    --primary-light: #718096;
+    --primary-dark: #2d3748;
+    --secondary: #a0aec0;
+    --secondary-light: #cbd5e0;
+    --secondary-dark: #718096;
+    --accent: #6366f1;
+    --success: #60a5fa;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    --blue: #60a5fa;
+    --blue2: #3b82f6;
+    --blue3: #93c5fd;
+    --bodyPadding: 120px;
+    
+    /* Layout System */
+    --container-max-width: 1400px;
+    --container-padding: 24px;
+    --content-gap: 32px;
+    --card-gap: 20px;
+    
+    /* Border Radius System */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+    --radius-full: 9999px;
+    
+    /* Modern Gray Scale */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    /* Modern Background */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --border-color: #e2e8f0;
+    --border-light: #f1f5f9;
+    
+    /* Improved Shadow System */
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    
+    /* 点赞和交互功能颜色配置 */
+    --like-color: #fb7299;  /* 点赞粉红色 */
+    --like-color-hover: #ff85a6;
+    --comment-like-color: #60a5fa;  /* 评论点赞浅蓝色 */
+    --comment-like-hover: #3b82f6;
+    --focus-color: #60a5fa;  /* 关注按钮浅蓝色 */
+    --focus-color-hover: #3b82f6;
+    
+    /* 进度条和加载指示器颜色 */
+    --progress-color: #3b82f6;  /* 蓝色进度条 */
+    --progress-bg: #e5e7eb;
+    --loading-color: #3b82f6;
+}
+
+/* @media (min-width: 1560px) and (max-width: 2059.9px) {
+    :root {
+        --layout-padding: 140px;
+    }
+}
+ */
+
+body {
+    margin: 0px;
+    padding: 0px;
+    font-size: 14px;
+    background: var(--bg-secondary);
+    color: var(--text);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.disable {
+    color: #c1c1c1 !important;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.a-link {
+    text-decoration: none;
+    color: var(--primary);
+    transition: color 0.2s ease;
+    &:hover {
+        color: var(--primary-dark);
+    }
+}
+
+/* 现代化卡片样式 */
+.modern-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--border-color);
+    }
+}
+
+/* 现代化按钮样式 */
+.modern-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 12px 24px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+/* 全局响应式布局 */
+@media (max-width: 1200px) {
+    :root {
+        --bodyPadding: 80px;
+        --content-gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --bodyPadding: 16px;
+        --content-gap: 16px;
+        --card-gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --bodyPadding: 12px;
+        --content-gap: 12px;
+        --card-gap: 12px;
+    }
+}
+
+//去除下拉菜单 黑边
+.el-tooltip__trigger:focus-visible {
+    outline: unset;
+}
